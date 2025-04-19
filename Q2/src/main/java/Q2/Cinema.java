@@ -11,7 +11,7 @@ public class Cinema {
 
     String ticketId = ticketer.reserveTicketFor(showing);
 
-    boxOffice.getCustomerDatabase().getCustomer(customer).getTickets().add(ticketId);
+    boxOffice.addCustomerTicket(customer, ticketId);
   }
 }
 
@@ -21,6 +21,10 @@ class BoxOffice {
 
   public CustomerDatabase getCustomerDatabase() {
     return customerDatabase;
+  }
+
+  public void addCustomerTicket(CustomerId customer, String ticketId) {
+    customerDatabase.addTicket(customer, ticketId);
   }
 }
 
@@ -39,6 +43,10 @@ class CustomerDatabase {
   public Customer getCustomer(CustomerId customerId) {
     return customers.get(customerId);
   }
+
+  public void addTicket(CustomerId customer, String ticketId) {
+    customers.get(customer).addTicket(ticketId);
+  }
 }
 
 class Customer {
@@ -49,6 +57,9 @@ class Customer {
     return currentTickets;
   }
 
+  public void addTicket(String ticketId) {
+    currentTickets.add(ticketId);
+  }
 }
 
 class Showing { /* left empty for this exercise */

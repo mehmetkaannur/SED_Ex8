@@ -1,23 +1,20 @@
 package Q1;
 
-public class HtmlList extends FormattedList {
+public class HtmlList implements ListType {
 
-  public HtmlList(String... items) {
-    super(items);
-  }
 
   @Override
-  protected String formatHeader() {
+  public String formatHeaderList() {
     return "<ul>";
   }
 
   @Override
-  protected String formatItem(String item) {
+  public String formatItemList(String item) {
     return "  <li>" + item + "</li>";
   }
 
   @Override
-  protected String formatFooter() {
+  public String formatFooterList() {
     return "</ul>";
   }
 }

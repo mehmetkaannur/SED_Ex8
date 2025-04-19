@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public abstract class FormattedList {
+public class FormattedList {
 
   private List<String> content = new ArrayList<>();
+  private ListType type;
 
-  public FormattedList(String... items) {
+  public FormattedList(ListType type, String... items) {
+    this.type = type;
     content.addAll(Arrays.asList(items));
   }
 
@@ -24,11 +26,17 @@ public abstract class FormattedList {
     System.out.println(formatFooter());
   }
 
-  protected abstract String formatHeader();
+  protected String formatHeader() {
+    return type.formatHeaderList();
+  };
 
-  protected abstract String formatItem(String item);
+    protected String formatItem(String item) {
+        return type.formatItemList(item);
+    }
 
-  protected abstract String formatFooter();
+    protected String formatFooter() {
+        return type.formatFooterList();
+    }
 
 }
 

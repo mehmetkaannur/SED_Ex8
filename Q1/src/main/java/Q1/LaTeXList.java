@@ -1,23 +1,19 @@
 package Q1;
 
-public class LaTeXList extends FormattedList {
-
-  public LaTeXList(String... items) {
-    super(items);
-  }
+public class LaTeXList implements ListType {
 
   @Override
-  protected String formatHeader() {
+  public String formatHeaderList() {
     return "\\begin{itemize}";
   }
 
   @Override
-  protected String formatItem(String item) {
+  public String formatItemList(String item) {
     return "  \\item " + item;
   }
 
   @Override
-  protected String formatFooter() {
+  public String formatFooterList() {
     return "\\end{itemize}";
   }
 }
